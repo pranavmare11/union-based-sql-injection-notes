@@ -1,0 +1,66 @@
+1.What is UNION-BASED SQL injection
+$when an application is vulnerable to sql injection ans shows query results we can use UNION to extract data from others tables
+$UNION combines results from multiple SELECT queries
+
+Example:-
+	SELECT a, b FROM table1 
+	UNION 
+	SELECT c, d FROM table2
+
+2.Requirements for UNION Attack
+
+Two conditions must be satisfied:
+$Same Number of columns
+	Both queries must retuen equal number of columns
+	
+	Both Queries in UNION must return same number of columns
+	Right example:
+	-------------------------------------------------
+	|	SELECT username, password FROM users	|
+	|	UNION					|
+	|	SELECT name, email FROM customers	|
+	-------------------------------------------------
+	Here
+	1.First query -> 2 Columns
+	2.Second query -> 2 Columns 
+	This Works
+	
+	Wrong example:
+	--------------------------------------------------
+	|	SELECT username,password FROM users	|
+	|	UNION					|
+	|	SELECT name FROM customers		|
+	--------------------------------------------------
+	
+$Compatible data types
+	Columns data types must be compatible
+	Column data types must be similar or compatible
+
+	Example:
+	-----------------------------------------
+	|	Column	|	Data Type	|
+	-----------------------------------------
+	|	username	|	string	|
+	|	id	|	integer		|
+	-----------------------------------------
+	
+	Example (Correct):
+	-------------------------------------------------
+	|	SELECT username, id FROM users		|
+	|	UNION					|
+	|	SELECT 'admin', 1			|
+	-------------------------------------------------
+	username → string → 'admin' ✔		
+	id → integer → 1 ✔		
+	Works
+	
+	Example (Wrong):
+	-------------------------------------------------
+	|	SELECT username, id FROM users		|
+	|	UNION					|
+	|	SELECT 1, 'admin'			|
+	-------------------------------------------------
+	username → string → 1 ❌
+	id → integer → 'admin' ❌
+
+
